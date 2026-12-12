@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Codex" version="24.7.17" type="device">
+  <diagram id="olist-returns-er" name="ER модель возвратов">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="1020" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="orders" value="&lt;div style=&quot;font-family:Arial;font-size:18px;color:#0f172a&quot;&gt;&lt;div style=&quot;background:#e2e8f0;padding:10px 12px;margin:-10px -12px 12px -12px&quot;&gt;&lt;b&gt;olist.orders&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;PK  order_id&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;customer_id&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;order_status&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;order_delivered_customer_date&lt;/div&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;strokeWidth=2;align=left;verticalAlign=top;spacing=10;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry x="70" y="160" width="425" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="items" value="&lt;div style=&quot;font-family:Arial;font-size:18px;color:#0f172a&quot;&gt;&lt;div style=&quot;background:#e2e8f0;padding:10px 12px;margin:-10px -12px 12px -12px&quot;&gt;&lt;b&gt;olist.order_items&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;PK  order_id + order_item_id&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;FK  order_id → orders&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;product_id&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;price&lt;/div&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;strokeWidth=2;align=left;verticalAlign=top;spacing=10;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry x="70" y="590" width="425" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="returns" value="&lt;div style=&quot;font-family:Arial;font-size:18px;color:#0f172a&quot;&gt;&lt;div style=&quot;background:#dbeafe;padding:10px 12px;margin:-10px -12px 12px -12px&quot;&gt;&lt;b&gt;lab.returns&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;PK  return_id&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;FK  order_id → orders&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;FK  reason_code → return_reasons&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;UQ  order_id + request_no&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;UQ  return_id + order_id&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;requested_at, status&lt;/div&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=2;align=left;verticalAlign=top;spacing=10;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry x="625" y="160" width="460" height="315" as="geometry" />
+        </mxCell>
+        <mxCell id="return_items" value="&lt;div style=&quot;font-family:Arial;font-size:18px;color:#0f172a&quot;&gt;&lt;div style=&quot;background:#dbeafe;padding:10px 12px;margin:-10px -12px 12px -12px&quot;&gt;&lt;b&gt;lab.return_items&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;PK  return_id + order_item_id&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;FK  return_id + order_id → returns&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;FK  order_id + order_item_id → order_items&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;refund_amount ≥ 0&lt;/div&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=2;align=left;verticalAlign=top;spacing=10;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry x="625" y="590" width="460" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="reasons" value="&lt;div style=&quot;font-family:Arial;font-size:18px;color:#0f172a&quot;&gt;&lt;div style=&quot;background:#dbeafe;padding:10px 12px;margin:-10px -12px 12px -12px&quot;&gt;&lt;b&gt;lab.return_reasons&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;PK  reason_code&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;UQ  reason_name&lt;/div&gt;&lt;div style=&quot;margin:7px 0&quot;&gt;reason_name&lt;/div&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=2;align=left;verticalAlign=top;spacing=10;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="160" width="370" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="e_orders_returns" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=none;endArrow=none;exitX=1;exitY=0.48;entryX=0;entryY=0.35;fontSize=16;fontColor=#172554;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="orders" target="returns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_orders_items" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=none;endArrow=none;exitX=0.48;exitY=1;entryX=0.48;entryY=0;fontSize=16;fontColor=#172554;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="orders" target="items">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_reasons_returns" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=none;endArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.35;fontSize=16;fontColor=#172554;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="reasons" target="returns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_returns_return_items" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=none;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=16;fontColor=#172554;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="returns" target="return_items">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_items_return_items" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=none;endArrow=none;exitX=1;exitY=0.48;entryX=0;entryY=0.48;fontSize=16;fontColor=#172554;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="items" target="return_items">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="PK — первичный ключ     FK — внешний ключ     UQ — уникальность&lt;br&gt;Участие каждого возврата в связи с заказом и причиной обязательно. Триггер допускает возврат только после доставки." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;fontSize=18;fontColor=#334155;align=left;verticalAlign=middle;spacing=14;" vertex="1" parent="1">
+          <mxGeometry x="70" y="895" width="1515" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
