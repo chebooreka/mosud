@@ -1,0 +1,10 @@
+.DS_Store
+.idea/
+**/.idea/
+*.save
+__pycache__/
+*.pyc
+.venv/
+data/
+*.log
+.nested-git-backups/
