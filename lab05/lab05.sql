@@ -1,4 +1,7 @@
 -- Родионова К.М., ИНБО-20-23. Практическая работа 5, вариант 1.
+
+-- Задача: найти категории товаров, которые продавались покупателям во всех трёх штатах: SP, RJ и MG. Учитывали только доставленные заказы и исключали товары без категории.
+
 \pset pager off
 -- S = {SP, RJ, MG}. Категория считается проданной в штате,
 -- если есть хотя бы один доставленный заказ покупателя из этого штата.
@@ -24,6 +27,7 @@ WHERE p.product_category_name IS NOT NULL
   AND o.order_status = 'delivered';
 
 -- ∀ state ∈ S ∃ sale: ¬∃ state ∈ S : ¬∃ sale.
+-- 1. Двойной NOT EXISTS: нет такого обязательного штата, в котором у категории нет продажи.
 CREATE OR REPLACE TEMP VIEW division_not_exists AS
 SELECT cc.category
 FROM candidate_categories AS cc
@@ -37,6 +41,7 @@ WHERE NOT EXISTS (
 
 -- LEFT JOIN от полного множества кандидатов обеспечивает правильный
 -- результат даже для пустого S: 0 = 0 для каждой категории.
+--2. GROUP BY и HAVING: число разных штатов, где продавалась категория, равно трём.
 CREATE OR REPLACE TEMP VIEW division_having AS
 SELECT cc.category
 FROM candidate_categories AS cc
@@ -47,6 +52,7 @@ GROUP BY cc.category
 HAVING count(DISTINCT cs.state) = (SELECT count(DISTINCT state) FROM target_states);
 
 -- Разность S \ штаты_продаж_категории должна быть пустой.
+-- 3. EXCEPT: из списка обязательных штатов вычли штаты продаж категории. Категория подходит, если ничего не осталось.
 CREATE OR REPLACE TEMP VIEW division_except AS
 SELECT cc.category
 FROM candidate_categories AS cc

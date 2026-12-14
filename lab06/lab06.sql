@@ -3,6 +3,8 @@
 -- Выручка = SUM(price) по всем позициям order_items продавца.
 -- Продавцы без позиций имеют нулевую выручку и входят в среднее.
 
+-- найти продавцов, чья выручка выше средней выручки продавца. Выручку каждого продавца мы определили как сумму price всех его позиций в order_items. Стоимость доставки в неё не включали.
+
 CREATE OR REPLACE TEMP VIEW lab06_seller_totals AS
 SELECT s.seller_id, COALESCE(sum(oi.price), 0)::numeric(14,2) AS revenue
 FROM olist.sellers AS s

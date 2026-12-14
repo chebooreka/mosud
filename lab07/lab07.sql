@@ -1,6 +1,8 @@
 -- Родионова К.М., ИНБО-20-23. Практическая работа 7.
 \pset pager off
 
+-- понять, как SQL работает с отсутствующими значениями.
+
 \echo '1a. NULL по потенциально необязательным столбцам orders'
 SELECT count(*) AS total_rows,
        count(*) FILTER (WHERE order_status IS NULL) AS null_status,
